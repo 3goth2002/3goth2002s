@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3goth2002 | Music</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #1a0b12;
+            --pink-main: #ff6b9d;
+            --pink-dark: #c9184a;
+            --pink-light: #ffb3c6;
+            --text: #ffe5ec;
+            --card-bg: #2b111c;
+            --border: #4a1c2c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .glow { position: fixed; border-radius: 50%; filter: blur(100px); z-index: -1; opacity: 0.4; }
+        .glow-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: var(--pink-dark); }
+        .glow-2 { bottom: -10%; right: -10%; width: 600px; height: 600px; background: #7209b7; }
+
+        header {
+            position: fixed; top: 0; width: 100%; padding: 20px 50px;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(26, 11, 18, 0.8); backdrop-filter: blur(15px);
+            z-index: 100; border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700;
+            color: var(--pink-main); letter-spacing: 2px; text-shadow: 0 0 10px rgba(255, 107, 157, 0.5);
+        }
+
+        nav a {
+            color: var(--text); text-decoration: none; margin-left: 30px;
+            font-weight: 600; font-size: 0.9rem; text-transform: uppercase;
+            letter-spacing: 1px; transition: color 0.3s;
+        }
+        nav a:hover { color: var(--pink-main); }
+
+        .hero {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 0 20px; position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 700;
+            color: #fff; margin-bottom: 10px; letter-spacing: 5px;
+            text-shadow: 0 0 20px var(--pink-dark), 0 0 40px var(--pink-main);
+        }
+
+        .hero p { font-size: 1.2rem; color: var(--pink-light); max-width: 600px; margin-bottom: 30px; }
+
+        .btn-pink {
+            display: inline-block; padding: 15px 40px; background: transparent;
+            color: var(--pink-main); border: 2px solid var(--pink-main);
+            border-radius: 30px; text-decoration: none; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 2px; transition: all 0.4s ease;
+            box-shadow: 0 0 15px rgba(255, 107, 157, 0.2);
+        }
+        .btn-pink:hover { background: var(--pink-main); color: #fff; box-shadow: 0 0 30px var(--pink-main); }
+
+        .bio-section {
+            padding: 100px 10%; display: flex; align-items: center; gap: 50px;
+            background: linear-gradient(to bottom, transparent, rgba(43, 17, 28, 0.5));
+        }
+
+        .bio-image {
+            flex: 1; height: 500px; border-radius: 20px;
+            background: url('https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=1000&auto=format&fit=crop') center/cover;
+            box-shadow: 0 0 30px rgba(255, 107, 157, 0.3);
+            border: 2px solid var(--pink-dark); position: relative;
+        }
+
+        .bio-content { flex: 1; }
+        .bio-content h2 {
+            font-family: 'Cormorant Garamond', serif; font-size: 3rem;
+            color: var(--pink-main); margin-bottom: 20px;
+        }
+        .bio-content p { color: #d4a5b5; margin-bottom: 15px; font-size: 1.1rem; }
+
+        .music-section { padding: 100px 10%; text-align: center; }
+        .music-section h2 {
+            font-family: 'Cormorant Garamond', serif; font-size: 3.5rem;
+            color: var(--pink-main); margin-bottom: 50px;
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.4);
+        }
+
+        .tracks-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px; max-width: 1200px; margin: 0 auto;
+        }
+
+        .track-card {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 15px; padding: 20px; display: flex; align-items: center;
+            gap: 20px; transition: transform 0.3s, box-shadow 0.3s;
+            position: relative; overflow: hidden; text-align: left;
+        }
+        .track-card:hover {
+            transform: translateY(-5px); box-shadow: 0 10px 30px rgba(255, 107, 157, 0.15);
+            border-color: var(--pink-main);
+        }
+
+        .track-num {
+            font-size: 1.5rem; font-weight: 700; color: var(--pink-dark);
+            width: 30px; text-align: center;
+        }
+
+        .track-info { flex: 1; }
+        .track-info h3 { font-size: 1.1rem; color: #fff; margin-bottom: 5px; }
+        .track-info span { font-size: 0.85rem; color: var(--pink-light); opacity: 0.7; }
+        
+        /* Стили для аудио плеера */
+        audio {
+            width: 100%;
+            height: 30px;
+            margin-top: 10px;
+            outline: none;
+        }
+
+        footer {
+            text-align: center; padding: 30px; background: #0d050a;
+            color: #664451; border-top: 1px solid var(--border); font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            header { padding: 15px 20px; }
+            nav { display: none; }
+            .hero h1 { font-size: 3rem; }
+            .bio-section { flex-direction: column; padding: 50px 5%; }
+            .bio-image { width: 100%; height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <header>
+        <div class="logo">3goth2002</div>
+        <nav>
+            <a href="#bio">Биография</a>
+            <a href="#music">Песни</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>3goth2002</h1>
+        <p>Голос нового поколения. Эстетика тёмного романтизма и неоновых огней.</p>
+        <a href="#music" class="btn-pink">Слушать треки</a>
+    </section>
+
+    <section id="bio" class="bio-section">
+        <div class="bio-image"></div>
+        <div class="bio-content">
+            <h2>Биография</h2>
+            <p>3goth2002 — артист, чье творчество балансирует на грани меланхолии и энергии ночного города. Его стиль сочетает в себе атмосферный хип-хоп, элементы фонка и уникальную визуальную эстетику.</p>
+            <p>Начав свой путь с андеграундных площадок, он быстро нашел свою аудиторию, которая ценит искренность и мрачную романтику.</p>
+        </div>
+    </section>
+
+    <section id="music" class="music-section">
+        <h2>Дискография</h2>
+        <div class="tracks-grid">
+            <!-- Трек 1 -->
+            <div class="track-card">
+                <div class="track-num">01</div>
+                <div class="track-info">
+                    <h3>тупая сука</h3>
+                    <span>Single</span>
+                    <audio controls src="1.mp3"></audio>
+                </div>
+            </div>
+            <!-- Трек 2 -->
+            <div class="track-card">
+                <div class="track-num">02</div>
+                <div class="track-info">
+                    <h3>это очень мило (совместно с gothcorp)</h3>
+                    <span>Single</span>
+                    <audio controls src="2.mp3"></audio>
+                </div>
+            </div>
+            <!-- Трек 3 -->
+            <div class="track-card">
+                <div class="track-num">03</div>
+                <div class="track-info">
+                    <h3>три марки</h3>
+                    <span>Single</span>
+                    <audio controls src="3.mp3"></audio>
+                </div>
+            </div>
+            <!-- Трек 4 -->
+            <div class="track-card">
+                <div class="track-num">04</div>
+                <div class="track-info">
+                    <h3>уёбище</h3>
+                    <span>Single</span>
+                    <audio controls src="4.mp3"></audio>
+                </div>
+            </div>
+            <!-- Трек 5 -->
+            <div class="track-card">
+                <div class="track-num">05</div>
+                <div class="track-info">
+                    <h3>она</h3>
+                    <span>Single</span>
+                    <audio controls src="5.mp3"></audio>
+                </div>
+            </div>
+            <!-- Трек 6 -->
+            <div class="track-card">
+                <div class="track-num">06</div>
+                <div class="track-info">
+                    <h3>ятебялюблю</h3>
+                    <span>Single</span>
+                    <audio controls src="6.mp3"></audio>
+                </div>
+            </div>
+            <!-- Трек 7 -->
+            <div class="track-card">
+                <div class="track-num">07</div>
+                <div class="track-info">
+                    <h3>это любовь</h3>
+                    <span>Single</span>
+                    <audio controls src="7.mp3"></audio>
+                </div>
+            </div>
+            <!-- Трек 8 -->
+            <div class="track-card">
+                <div class="track-num">08</div>
+                <div class="track-info">
+                    <h3>Сука Ёбанная Блять</h3>
+                    <span>Single</span>
+                    <audio controls src="8.mp3"></audio>
+                </div>
+            </div>
+            <!-- Трек 9 -->
+            <div class="track-card">
+                <div class="track-num">09</div>
+                <div class="track-info">
+                    <h3>новый номер</h3>
+                    <span>Single</span>
+                    <audio controls src="9.mp3"></audio>
+                </div>
+            </div>
+            <!-- Трек 10 -->
+            <div class="track-card">
+                <div class="track-num">10</div>
+                <div class="track-info">
+                    <h3>ЗАЯ</h3>
+                    <span>Single</span>
+                    <audio controls src="10.mp3"></audio>
+                </div>
+            </div>
+            <!-- Трек 11 -->
+            <div class="track-card">
+                <div class="track-num">11</div>
+                <div class="track-info">
+                    <h3>rockstar</h3>
+                    <span>Single</span>
+                    <audio controls src="11.mp3"></audio>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 3goth2002. Все права защищены.
+    </footer>
+
+</body>
+</html>
